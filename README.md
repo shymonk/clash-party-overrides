@@ -9,9 +9,9 @@ Personal Clash Party overrides for consistent routing across machines.
 | 文件 | 用途 | 适用范围 |
 | --- | --- | --- |
 | [overrides/zoom-direct.yaml](overrides/zoom-direct.yaml) | Zoom 优先直连（`DIRECT`） | macOS 的 Zoom 主程序及应用包内辅助进程，同时覆盖列出的 Zoom 域名 |
-| [overrides/notion-proxy.yaml](overrides/notion-proxy.yaml) | Notion 桌面端统一走专用代理组 | macOS 的 Notion 主程序及应用包内辅助进程，覆盖它们访问的所有域名 |
+| [overrides/notion-proxy.yaml](overrides/notion-proxy.yaml) | Notion 桌面端统一走订阅的「🔰 手动选择」组 | macOS 的 Notion 主程序及应用包内辅助进程，覆盖它们访问的所有域名 |
 
-规则不依赖订阅中的节点或代理组名称，不包含订阅地址、凭据和个人目录路径。macOS 进程路径匹配不限定 `/Applications`，也适用于用户目录等其他安装位置。Windows、Linux 的进程规则尚未适配和验证。
+规则不包含订阅地址、凭据和个人目录路径。Zoom 覆写使用内置 `DIRECT`，不依赖订阅代理组；Notion 覆写要求订阅中存在名称完全一致的 `🔰 手动选择` 组。macOS 进程路径匹配不限定 `/Applications`，也适用于用户目录等其他安装位置。Windows、Linux 的进程规则尚未适配和验证。
 
 Zoom 的域名规则包含 `zoom.us`、`zoom.com`、`zoomgov.com`、`zoomcdn.net` 及其子域名，也会让浏览器等其他应用访问这些域名时直连。
 
@@ -43,7 +43,7 @@ https://raw.githubusercontent.com/shymonk/clash-party-overrides/main/overrides/z
 https://raw.githubusercontent.com/shymonk/clash-party-overrides/main/overrides/notion-proxy.yaml
 ```
 
-两份覆写可同时全局启用。导入 Notion 覆写后，在代理页面的 `Notion Proxy` 组中选择节点。
+两份覆写可同时全局启用。Notion 会跟随现有 `🔰 手动选择` 组的节点选择，不新增代理组。
 
 远程导入要求客户端能够读取对应地址。如果仓库为私有，或网络无法访问 Raw 地址，请使用下面的本地导入方式。
 
@@ -77,21 +77,23 @@ git clone git@github.com:shymonk/clash-party-overrides.git
 - **使用规则模式。** “全局启用覆写”和代理的“全局模式”是两回事；全局代理模式不按这里的分流规则选择出口。
 - **保留进程查找。** 进程规则依赖内核识别本机进程；域名规则作为补充，不能替代对所有 Zoom 连接的进程识别。
 - **检查规则顺序。** 两份覆写均使用 `+rules` 把规则插到订阅规则前面，保留原有规则。路由按从上到下首次匹配决定。在已核对的 Clash Party 1.8.9 中，订阅「编辑规则」里的普通前置规则可以排到覆写规则前面；请移除或调整与 Zoom 直连或 Notion 代理冲突的规则。其他覆写也可能改变最终顺序。
-- **检查运行时配置。** 确认 Zoom 规则的目标为 `DIRECT`，Notion 进程规则的目标为 `Notion Proxy`，且均排在会与它们冲突的规则之前。
+- **检查运行时配置。** 确认 Zoom 规则的目标为 `DIRECT`，Notion 进程规则的目标为 `🔰 手动选择`，且均排在会与它们冲突的规则之前。
 - **检查真实连接。** 使用 Zoom 后，在「连接」中按 Zoom 进程或相关域名筛选，确认出口为 `DIRECT`。已有长连接可能沿用旧出口，可在方便时重启 Zoom 后验证。
 
 该配置已在 macOS 的 Clash Party 1.8.9 上通过内核配置校验，并确认运行中的内核加载了对应直连规则；尚未进行实际会议音视频流量验证。
 
 ## Notion 代理组说明
 
-`notion-proxy.yaml` 使用进程路径匹配 Notion 应用包内的所有进程，因此 Notion 访问第三方图片、登录、遥测等域名时也会走 `Notion Proxy`，无需逐个维护域名列表。浏览器中的 Notion 网页继续遵循原来的订阅规则。
+`notion-proxy.yaml` 使用进程路径匹配 Notion 应用包内的所有进程，因此 Notion 访问第三方图片、登录、遥测等域名时也会走订阅中现有的 `🔰 手动选择` 组，无需逐个维护域名列表。浏览器中的 Notion 网页继续遵循原来的订阅规则。
 
-`Notion Proxy` 使用 `include-all: true` 引入当前订阅的节点和代理集合，不依赖 CNIX 或其他订阅的代理组名称。它是独立的手动选择组，不自动跟随订阅的“手动选择”组。首次导入或切换订阅后，请检查所选节点。首次导入、尚未选择节点时默认是 `REJECT`；选择实际节点后，客户端会记住选择。本机已选用此前 Notion 使用的代理节点。
+本覆写只有 `+rules`，不新增代理组。Notion 与订阅中的 `🔰 手动选择` 共用同一个节点选择；切换该组节点后，新建的 Notion 连接会跟随切换。该组应选择远程代理节点；如果它允许并选择了直连，Notion 也会跟随直连。
 
-覆写排除 Direct、Compatible 类型的节点，并显式保留 `REJECT` 作为初始选择和无节点时的兜底。这样在没有选择远程节点时会拒绝连接，不以直连代替代理。这种写法已验证兼容本机 Mihomo v1.19.16；没有使用该版本不支持的 `empty-fallback` 字段。使用自定义代理集合时，也应确认集合中的节点确实是远程代理。
+**跨订阅和跨机器要求：代理组名称完全一致，包括 `🔰` 和空格。** 当前 CNIX 订阅提供 `🔰 手动选择`。如果其他订阅使用不同名称，请将 YAML 中两条规则最后的目标统一改为该订阅已有的组名；不存在对应组时配置校验会失败。全局启用代表应用到所有订阅，并不自动适配不同的代理组名称。
+
+已导入旧版的机器刷新并重新应用这份覆写后，原来的 `Notion Proxy` 组会被移除。
 
 **覆盖范围：进入 Clash 并成功识别进程的连接。** 当前本机通过系统 PAC 接管流量，TUN 关闭；绕过系统代理的连接不会被这份 YAML 接管，PAC 本身也保留了直连回退。因此它不是系统级“禁止 Notion 任何流量直连”的防火墙。需要覆盖忽略系统代理的流量时，还需另行配置 TUN 等接管方式。
 
-规则生效后，可在「连接」中按 Notion 进程筛选，确认命中 `ProcessPathRegex` 或 `ProcessName`，代理链包含 `Notion Proxy` 和实际远程节点。
+规则生效后，可在「连接」中按 Notion 进程筛选，确认命中 `ProcessPathRegex` 或 `ProcessName`，代理链包含 `🔰 手动选择` 和实际远程节点。
 
 相关字段见 [Mihomo 官方代理组文档](https://wiki.metacubex.one/config/proxy-groups/)。
