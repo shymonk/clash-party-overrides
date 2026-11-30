@@ -1,0 +1,14 @@
+# Zoom direct routing for Clash Party / Mihomo.
+# Import this file in Overrides and enable it globally on EACH machine.
+# Keep Clash Party in Rule mode and process detection enabled (strict/always).
+# macOS: matches Zoom and its bundled helpers regardless of install directory.
+# Domain rules also apply to Zoom traffic from browsers and other applications.
+# Keep conflicting per-subscription prepend rules ahead of this override disabled.
+# Share this file in Git; no subscription URLs, credentials or node names are needed.
++rules:
+  - 'PROCESS-PATH-REGEX,(?i)^/.*/zoom\.us\.app/Contents/.*,DIRECT'
+  - 'PROCESS-NAME,zoom.us,DIRECT'
+  - 'DOMAIN-SUFFIX,zoom.us,DIRECT'
+  - 'DOMAIN-SUFFIX,zoom.com,DIRECT'
+  - 'DOMAIN-SUFFIX,zoomgov.com,DIRECT'
+  - 'DOMAIN-SUFFIX,zoomcdn.net,DIRECT'
