@@ -1,0 +1,10 @@
+# Feixiang / Dumbo and related desktop apps use DIRECT on macOS.
+# Import and enable globally; keep Rule mode and process lookup enabled.
+# Covers all helpers nested inside these app bundles, at any install location.
+# DumboMeeting's executable is DXMeetingApp_arm on the inspected Apple Silicon Mac.
+# Generic SDK helper names are intentionally matched by path, not by name.
++rules:
+  - 'PROCESS-PATH-REGEX,(?i)^/.*/(Dumbo|DumboMeeting|Dumbo Computer Use|飞象|大象)\.app/Contents/.*,DIRECT'
+  - 'PROCESS-NAME,Dumbo,DIRECT'
+  - 'PROCESS-NAME,DXMeetingApp_arm,DIRECT'
+  - 'PROCESS-NAME,大象,DIRECT'

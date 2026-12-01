@@ -10,8 +10,9 @@ Personal Clash Party overrides for consistent routing across machines.
 | --- | --- | --- |
 | [overrides/zoom-direct.yaml](overrides/zoom-direct.yaml) | Zoom 优先直连（`DIRECT`） | macOS 的 Zoom 主程序及应用包内辅助进程，同时覆盖列出的 Zoom 域名 |
 | [overrides/notion-proxy.yaml](overrides/notion-proxy.yaml) | Notion 桌面端统一走订阅的「🔰 手动选择」组 | macOS 的 Notion 主程序及应用包内辅助进程，覆盖它们访问的所有域名 |
+| [overrides/dumbo-direct.yaml](overrides/dumbo-direct.yaml) | 飞象及视频会议等相关应用直连（`DIRECT`） | macOS 的 Dumbo、DumboMeeting、Dumbo Computer Use、旧版大象及各应用包内辅助进程 |
 
-规则不包含订阅地址、凭据和个人目录路径。Zoom 覆写使用内置 `DIRECT`，不依赖订阅代理组；Notion 覆写要求订阅中存在名称完全一致的 `🔰 手动选择` 组。macOS 进程路径匹配不限定 `/Applications`，也适用于用户目录等其他安装位置。Windows、Linux 的进程规则尚未适配和验证。
+规则不包含订阅地址、凭据和个人目录路径。Zoom 和飞象覆写使用内置 `DIRECT`，不依赖订阅代理组；Notion 覆写要求订阅中存在名称完全一致的 `🔰 手动选择` 组。macOS 进程路径匹配不限定 `/Applications`，也适用于用户目录等其他安装位置。Windows、Linux 的进程规则尚未适配和验证。
 
 Zoom 的域名规则包含 `zoom.us`、`zoom.com`、`zoomgov.com`、`zoomcdn.net` 及其子域名，也会让浏览器等其他应用访问这些域名时直连。
 
@@ -21,7 +22,7 @@ Zoom 的域名规则包含 `zoom.us`、`zoom.com`、`zoomgov.com`、`zoomcdn.net
 - [Clash Party 官方：YAML 覆写语法](https://clashparty.org/docs/guide/override/yaml)
 - [Mihomo 官方：路由规则](https://wiki.metacubex.one/config/rules/)
 
-官方支持通过链接或本地文件导入覆写，既可全局启用，也可绑定某条订阅。下面按本仓库“所有订阅中的 Zoom 都直连、Notion 桌面端都走代理”的需求说明操作；不同版本的按钮名称可能略有差异。
+官方支持通过链接或本地文件导入覆写，既可全局启用，也可绑定某条订阅。下面按本仓库“所有订阅中的 Zoom 和飞象都直连、Notion 桌面端都走代理”的需求说明操作；不同版本的按钮名称可能略有差异。
 
 ### 推荐：通过远程链接导入
 
@@ -43,13 +44,19 @@ https://raw.githubusercontent.com/shymonk/clash-party-overrides/main/overrides/z
 https://raw.githubusercontent.com/shymonk/clash-party-overrides/main/overrides/notion-proxy.yaml
 ```
 
-两份覆写可同时全局启用。Notion 会跟随现有 `🔰 手动选择` 组的节点选择，不新增代理组。
+[飞象直连覆写 Raw 地址](https://raw.githubusercontent.com/shymonk/clash-party-overrides/main/overrides/dumbo-direct.yaml)：
+
+```text
+https://raw.githubusercontent.com/shymonk/clash-party-overrides/main/overrides/dumbo-direct.yaml
+```
+
+三份覆写可同时全局启用。Notion 会跟随现有 `🔰 手动选择` 组的节点选择，不新增代理组。
 
 远程导入要求客户端能够读取对应地址。如果仓库为私有，或网络无法访问 Raw 地址，请使用下面的本地导入方式。
 
 ### 备选：从本地文件导入
 
-1. 克隆本仓库，或下载需要的 `overrides/zoom-direct.yaml`、`overrides/notion-proxy.yaml`。
+1. 克隆本仓库，或下载需要的 `overrides/zoom-direct.yaml`、`overrides/notion-proxy.yaml`、`overrides/dumbo-direct.yaml`。
 2. 在 Clash Party 的「覆写」页面，选择本地文件导入该 YAML。
 3. 开启该覆写的「全局启用」，并保持「规则」模式和进程查找开启。
 
@@ -61,7 +68,7 @@ git clone git@github.com:shymonk/clash-party-overrides.git
 
 ### 仅绑定某个订阅时
 
-如果以后某份覆写只需要作用于单个订阅，可关闭它的全局启用，在「订阅管理 → 对应订阅的菜单 → 编辑信息 → 覆写」中选择它并保存。这是官方说明中的订阅绑定方式；本仓库的两份规则应使用全局启用以满足跨订阅需求。
+如果以后某份覆写只需要作用于单个订阅，可关闭它的全局启用，在「订阅管理 → 对应订阅的菜单 → 编辑信息 → 覆写」中选择它并保存。这是官方说明中的订阅绑定方式；本仓库的三份规则应使用全局启用以满足跨订阅需求。
 
 ## 更新与跨机器同步
 
@@ -76,8 +83,8 @@ git clone git@github.com:shymonk/clash-party-overrides.git
 
 - **使用规则模式。** “全局启用覆写”和代理的“全局模式”是两回事；全局代理模式不按这里的分流规则选择出口。
 - **保留进程查找。** 进程规则依赖内核识别本机进程；域名规则作为补充，不能替代对所有 Zoom 连接的进程识别。
-- **检查规则顺序。** 两份覆写均使用 `+rules` 把规则插到订阅规则前面，保留原有规则。路由按从上到下首次匹配决定。在已核对的 Clash Party 1.8.9 中，订阅「编辑规则」里的普通前置规则可以排到覆写规则前面；请移除或调整与 Zoom 直连或 Notion 代理冲突的规则。其他覆写也可能改变最终顺序。
-- **检查运行时配置。** 确认 Zoom 规则的目标为 `DIRECT`，Notion 进程规则的目标为 `🔰 手动选择`，且均排在会与它们冲突的规则之前。
+- **检查规则顺序。** 三份覆写均使用 `+rules` 把规则插到订阅规则前面，保留原有规则。路由按从上到下首次匹配决定。在已核对的 Clash Party 1.8.9 中，订阅「编辑规则」里的普通前置规则可以排到覆写规则前面；请移除或调整与 Zoom / 飞象直连或 Notion 代理冲突的规则。其他覆写也可能改变最终顺序。
+- **检查运行时配置。** 确认 Zoom 和飞象规则的目标为 `DIRECT`，Notion 进程规则的目标为 `🔰 手动选择`，且均排在会与它们冲突的规则之前。
 - **检查真实连接。** 使用 Zoom 后，在「连接」中按 Zoom 进程或相关域名筛选，确认出口为 `DIRECT`。已有长连接可能沿用旧出口，可在方便时重启 Zoom 后验证。
 
 该配置已在 macOS 的 Clash Party 1.8.9 上通过内核配置校验，并确认运行中的内核加载了对应直连规则；尚未进行实际会议音视频流量验证。
@@ -97,3 +104,17 @@ git clone git@github.com:shymonk/clash-party-overrides.git
 规则生效后，可在「连接」中按 Notion 进程筛选，确认命中 `ProcessPathRegex` 或 `ProcessName`，代理链包含 `🔰 手动选择` 和实际远程节点。
 
 相关字段见 [Mihomo 官方代理组文档](https://wiki.metacubex.one/config/proxy-groups/)。
+
+## 飞象及视频会议直连
+
+`dumbo-direct.yaml` 通过应用包路径覆盖本机发现的飞象组件：
+
+- `Dumbo.app`：飞象主程序及 Electron 辅助进程。
+- `DumboMeeting.app`：飞象视频会议；本机主进程名为 `DXMeetingApp_arm`。
+- 会议包内的 `airhost`、`aomhost`、`caphost`、`CptHost`、`SDK_Transcode`、`ZMScreenshot` 等辅助进程。
+- `Dumbo Computer Use.app` 及其 `ComputerUseHelper`。
+- 旧版 `大象.app`，以及使用 `飞象.app` 名称的应用包。
+
+路径规则不限定安装目录，也覆盖独立安装的 DumboMeeting。对于会议 SDK 中与其他应用重名的辅助进程，使用所属应用包路径匹配，不添加会影响其他应用的通用进程名规则。规则使用内置 `DIRECT`，不添加代理组，也不依赖订阅的组名。
+
+保持规则模式和进程查找开启。在「连接」中按 Dumbo 或视频会议进程筛选，确认命中进程规则且代理链为 `DIRECT`。规则覆盖进入 Clash 且可识别进程的流量；本身不修改系统代理、TUN 或其他 VPN 的配置。
