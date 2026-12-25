@@ -3,5 +3,5 @@
   - 'PROCESS-PATH-REGEX,(?i)^/.*/Notion\.app/Contents/.*,🔰 手动选择'
   - 'PROCESS-NAME,Notion,🔰 手动选择'
 
-  # Google Antigravity CLI
+  # Google Antigravity CLI：使用系统 PAC 且关闭 TUN 时，可用 shell/antigravity-proxy.zsh 将 agy 请求送入 Clash。
   - 'PROCESS-NAME,agy,🔰 手动选择'

@@ -19,6 +19,21 @@ Personal Clash Party overrides for consistent routing across machines.
 
 Zoom 的域名规则包含 `zoom.us`、`zoom.com`、`zoomgov.com`、`zoomcdn.net` 及其子域名，也会让浏览器等其他应用访问这些域名时直连。
 
+## Ghostty 中的 Antigravity CLI
+
+[shell/antigravity-proxy.zsh](shell/antigravity-proxy.zsh) 为交互式 zsh 中启动的 `agy` 设置代理环境变量，默认连接 Clash 的混合端口 `127.0.0.1:7890`。`proxy.yaml` 中的进程规则再将进入 Clash 的 `agy` 连接分配给 `🔰 手动选择`。
+
+在使用 Oh My Zsh 的设备上，从仓库根目录执行以下命令。若 Clash 使用其他端口，请在加载脚本前调整副本中的 `proxy_url`。
+
+```zsh
+custom_dir="${ZSH_CUSTOM:-${ZSH:-$HOME/.oh-my-zsh}/custom}"
+mkdir -p "$custom_dir"
+cp shell/antigravity-proxy.zsh "$custom_dir/"
+source "$custom_dir/antigravity-proxy.zsh"
+```
+
+新开的交互式 zsh 会自动加载该脚本。仓库中的脚本更新后，重新复制并加载即可。
+
 ## 官方导入说明
 
 - [Clash Party 官方：覆写功能与导入方法](https://clashparty.org/docs/guide/override)
