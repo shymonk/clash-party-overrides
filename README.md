@@ -12,6 +12,7 @@ Personal Clash Party overrides for consistent routing across machines.
 | --- | --- | --- |
 | Zoom | Zoom 优先直连（`DIRECT`） | macOS 的 Zoom 主程序及应用包内辅助进程，同时覆盖列出的 Zoom 域名 |
 | Notion | Notion 桌面端统一走订阅的「🔰 手动选择」组 | macOS 的 Notion 主程序及应用包内辅助进程，覆盖它们访问的所有域名 |
+| Google Antigravity CLI | `agy` 走「🔰 手动选择」组 | 使用系统 PAC 且关闭 TUN 时，启动 CLI 需给该命令设置指向 Clash 的 HTTP(S) 代理 |
 | 飞象 | 飞象及视频会议等相关应用直连（`DIRECT`） | macOS 的 Dumbo、DumboMeeting、Dumbo Computer Use、旧版大象及各应用包内辅助进程 |
 
 规则不包含订阅地址、凭据和个人目录路径。Zoom 和飞象覆写使用内置 `DIRECT`，不依赖订阅代理组；Notion 覆写要求订阅中存在名称完全一致的 `🔰 手动选择` 组。macOS 进程路径匹配不限定 `/Applications`，也适用于用户目录等其他安装位置。Windows、Linux 的进程规则尚未适配和验证。
