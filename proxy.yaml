@@ -1,0 +1,4 @@
++rules:
+  # Notion 桌面端使用订阅中的 🔰 手动选择
+  - 'PROCESS-PATH-REGEX,(?i)^/.*/Notion\.app/Contents/.*,🔰 手动选择'
+  - 'PROCESS-NAME,Notion,🔰 手动选择'
