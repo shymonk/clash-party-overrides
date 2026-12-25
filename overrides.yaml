@@ -1,0 +1,18 @@
++rules:
+  # 飞象及视频会议直连
+  - 'PROCESS-PATH-REGEX,(?i)^/.*/(Dumbo|DumboMeeting|Dumbo Computer Use|飞象|大象)\.app/Contents/.*,DIRECT'
+  - 'PROCESS-NAME,Dumbo,DIRECT'
+  - 'PROCESS-NAME,DXMeetingApp_arm,DIRECT'
+  - 'PROCESS-NAME,大象,DIRECT'
+
+  # Notion 桌面端使用订阅中的 🔰 手动选择
+  - 'PROCESS-PATH-REGEX,(?i)^/.*/Notion\.app/Contents/.*,🔰 手动选择'
+  - 'PROCESS-NAME,Notion,🔰 手动选择'
+
+  # Zoom 客户端和 Zoom 域名直连
+  - 'PROCESS-PATH-REGEX,(?i)^/.*/zoom\.us\.app/Contents/.*,DIRECT'
+  - 'PROCESS-NAME,zoom.us,DIRECT'
+  - 'DOMAIN-SUFFIX,zoom.us,DIRECT'
+  - 'DOMAIN-SUFFIX,zoom.com,DIRECT'
+  - 'DOMAIN-SUFFIX,zoomgov.com,DIRECT'
+  - 'DOMAIN-SUFFIX,zoomcdn.net,DIRECT'

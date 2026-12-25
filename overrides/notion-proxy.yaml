@@ -1,9 +1,0 @@
-# Notion desktop app proxy routing for Clash Party / Mihomo on macOS.
-# Import and enable globally on each machine; use Rule mode and process lookup.
-# Matches the app and bundled helpers at any installation path, for any domain.
-# Uses the subscription's existing "🔰 手动选择" group without adding a group.
-# That exact group name must exist; adjust both rules for other subscriptions.
-# Only connections handled by Clash are covered; this does not enable TUN.
-+rules:
-  - 'PROCESS-PATH-REGEX,(?i)^/.*/Notion\.app/Contents/.*,🔰 手动选择'
-  - 'PROCESS-NAME,Notion,🔰 手动选择'
